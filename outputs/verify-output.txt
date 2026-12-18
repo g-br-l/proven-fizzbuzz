@@ -1,0 +1,26 @@
+
+== The implementation has no %, / or *
+ok: src/FizzBuzz.antt
+
+== No axioms, no holes, no extra trust
+ok: the project file lists no axioms, and no source declares one
+
+== Checking every file with an empty cache
+$ antt check --no-cache src
+src/Spec.antt: 4 declaration(s) admitted, 0 rejected, 0 with holes
+src/FizzBuzz.antt: 5 declaration(s) admitted, 0 rejected, 0 with holes
+src/Lib.antt: 0 declaration(s) admitted, 0 rejected, 0 with holes
+src/Proof.antt: 6 declaration(s) admitted, 0 rejected, 0 with holes
+src/Run.antt: 2 declaration(s) admitted, 0 rejected, 0 with holes
+antt-project.json: library `proven`: 5 module(s), 17 declaration(s) admitted, 0 not, with 36 module(s) of its dependencies (36 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 39 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 5 module(s), 17 declaration(s) admitted, 0 not, in 0.35 s
+
+== The theorem, as the checker states it
+$ antt type src/Proof.antt proven.Proof.fizzbuzz-correct
+src/Proof.antt: note: this answer rests on 1 native extension(s) enabled (--allow-native-ext, or the project file) (`antt report` has more, under `trust`)
+(limit : ℕ) → fizzbuzz_upto limit ≡ map fizzbuzz_spec (numbers 1 limit)
+
+== Running it: FizzBuzz from 1 to 100
+$ antt nf src/Run.antt proven.Run.first_100
+src/Run.antt: note: this answer rests on 1 native extension(s) enabled (--allow-native-ext, or the project file) (`antt report` has more, under `trust`)
+number 1 ∷ number 2 ∷ fizz ∷ number 4 ∷ buzz ∷ fizz ∷ number 7 ∷ number 8 ∷ fizz ∷ buzz ∷ number 11 ∷ fizz ∷ number 13 ∷ number 14 ∷ fizzbuzz ∷ number 16 ∷ number 17 ∷ fizz ∷ number 19 ∷ buzz ∷ fizz ∷ number 22 ∷ number 23 ∷ fizz ∷ buzz ∷ number 26 ∷ fizz ∷ number 28 ∷ number 29 ∷ fizzbuzz ∷ number 31 ∷ number 32 ∷ fizz ∷ number 34 ∷ buzz ∷ fizz ∷ number 37 ∷ number 38 ∷ fizz ∷ buzz ∷ number 41 ∷ fizz ∷ number 43 ∷ number 44 ∷ fizzbuzz ∷ number 46 ∷ number 47 ∷ fizz ∷ number 49 ∷ buzz ∷ fizz ∷ number 52 ∷ number 53 ∷ fizz ∷ buzz ∷ number 56 ∷ fizz ∷ number 58 ∷ number 59 ∷ fizzbuzz ∷ number 61 ∷ number 62 ∷ fizz ∷ number 64 ∷ buzz ∷ fizz ∷ number 67 ∷ number 68 ∷ fizz ∷ buzz ∷ number 71 ∷ fizz ∷ number 73 ∷ number 74 ∷ fizzbuzz ∷ number 76 ∷ number 77 ∷ fizz ∷ number 79 ∷ buzz ∷ fizz ∷ number 82 ∷ number 83 ∷ fizz ∷ buzz ∷ number 86 ∷ fizz ∷ number 88 ∷ number 89 ∷ fizzbuzz ∷ number 91 ∷ number 92 ∷ fizz ∷ number 94 ∷ buzz ∷ fizz ∷ number 97 ∷ number 98 ∷ fizz ∷ buzz ∷ []

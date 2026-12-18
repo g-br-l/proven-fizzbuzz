@@ -1,0 +1,18 @@
+src/Spec.antt: 4 declaration(s) admitted, 0 rejected, 0 with holes
+src/FizzBuzz.antt: 5 declaration(s) admitted, 0 rejected, 0 with holes
+src/Lib.antt: 0 declaration(s) admitted, 0 rejected, 0 with holes
+src/Proof.antt:13:15: NoProofFound: in `next3-mod`: change the statement, or bring in a hypothesis that rules out the values shown — `grind`: the goal does not follow.
+  The hypotheses hold, and the goal fails, where it asks for `next3 (n % 3) ≡ suc n % 3`, at `next3 (n % 3)` = `3`, `suc n % 3` = `0`, `n` = `2`, `n % 3` = `2`, `eqb (n % 3) 3` = `false`, `suc n / 3` = `1`, `n / 3` = `0`
+  (to paste this, add: from Prim.Native.Nat use ◌/◌)
+src/Proof.antt:35:1: DependsOnUnadmitted: 2 declarations that depend on `next3-mod`, which was rejected, were not checked: go-correct, fizzbuzz-correct (via go-correct)
+src/Proof.antt:41:57: note: `rw` rewrote the goal; its last argument is checked against what is left: `next3 (n % 3) ≡ suc n % 3` (in `go-correct`)
+src/Proof.antt: 3 declaration(s) admitted, 3 rejected, 0 with holes
+src/Run.antt:13:12: TypeMismatch: in `first_15`: as printed, the two types differ only where one has `number 1 ∷ number 2 ∷ fizz ∷ number 4 ∷ buzz ∷ fizz ∷ number 7 ∷ number 8 ∷ fizz ∷ buzz ∷ number 11 ∷ fizz ∷ number 13 ∷ number 14 ∷ fizzbuzz ∷ []`
+  (expected), right after `fizzbuzz_upto 15 ≡`, and the other has `fizzbuzz_upto 15` (found)
+  computed as far as they go, the two types differ only where one has `fizz ∷ number 4 ∷ buzz ∷ fizz ∷ number 7 ∷ number 8 ∷ fizz ∷ buzz ∷ number 11 ∷ fizz ∷ number 13 ∷ number 14 ∷ fizzbuzz ∷ []`
+  (expected) and the other has `number 3 ∷ fizz ∷ buzz ∷ number 6 ∷ number 7 ∷ fizz ∷ number 9 ∷ buzz ∷ number 11 ∷ fizz ∷ number 13 ∷ number 14 ∷ buzz ∷ []` (found)
+  expected type `fizzbuzz_upto 15 ≡ number 1 ∷ number 2 ∷ fizz ∷ number 4 ∷ buzz ∷ fizz ∷ number 7 ∷ number 8 ∷ fizz ∷ buzz ∷ number 11 ∷ fizz ∷ number 13 ∷ number 14 ∷ fizzbuzz ∷ []`
+  but this has type `fizzbuzz_upto 15 ≡ fizzbuzz_upto 15`
+src/Run.antt: 1 declaration(s) admitted, 1 rejected, 0 with holes
+antt-project.json: library `proven`: 5 module(s) (2 with errors), 13 declaration(s) admitted, 4 not, with 36 module(s) of its dependencies (36 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 31 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 5 module(s), 2 with errors, 13 declaration(s) admitted, 4 not, in 0.36 s

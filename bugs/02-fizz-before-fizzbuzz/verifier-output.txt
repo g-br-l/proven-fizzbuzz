@@ -1,0 +1,24 @@
+src/Spec.antt: 4 declaration(s) admitted, 0 rejected, 0 with holes
+src/FizzBuzz.antt:7:38: warning: `fizzbuzz` is brought in here and nothing in this file uses it: take it off the `use` line
+src/FizzBuzz.antt: 5 declaration(s) admitted, 0 rejected, 0 with holes
+src/Lib.antt: 0 declaration(s) admitted, 0 rejected, 0 with holes
+src/Proof.antt:31:14: TypeMismatch: in `say-spec`: as printed, the two types first differ where one has `say` (expected), at the start, and the other has `cond` (found)
+  computed as far as they go, the two types differ only where one has `fizz` (expected) and the other has `(cond (is_eq (compare (n % 5) 0)) fizzbuzz fizz)` (found)
+  expected type `say n (n % 3) (n % 5) ≡ fizzbuzz_spec n`, but this has type `cond (eqb (n % 3) 0) (cond (eqb (n % 5) 0) fizzbuzz fizz) (cond (eqb (n % 5) 0) buzz (number n)) ≡ cond (eqb (n % 3) 0 && eqb (n % 5) 0) fizzbuzz (cond (eqb (n % 3) 0) fizz (cond (eqb (n % 5) 0) buzz (number n)))`
+  (to paste this, add: from Prim.Native.Nat use compare; from native.Bool use is_eq)
+src/Proof.antt:29:1: note: the two sides may simply be different. (in `say-spec`)
+  If they should be equal, what stands between them may be `compare` (`Prim.Native.Nat.compare`).
+  Then: look first for a lemma about a definition in the two types as written, since they reach the operation only through one.
+  Else: a native operation computes only at literals.
+  Rewrite by its laws: the modules below `Prim.Native.Nat` state the clauses of the operations (`use Prim.Native.Nat.compare`, then `compare.suc-suc`; likewise `div` and `mod`; `bit_and-bitwise`, `shift_right-div` and their kin stand in `Prim.Native.Nat` itself), and the library `native` proves more (`native.Nat` and the modules beside it).
+src/Proof.antt:35:1: DependsOnUnadmitted: 2 declarations that depend on `say-spec`, which was rejected, were not checked: go-correct, fizzbuzz-correct (via go-correct)
+src/Proof.antt:39:48: note: `rw` rewrote the goal; its last argument is checked against what is left: `say n (n % 3) (n % 5) ≡ fizzbuzz_spec n` (in `go-correct`)
+src/Proof.antt: 3 declaration(s) admitted, 3 rejected, 0 with holes
+src/Run.antt:13:12: TypeMismatch: in `first_15`: computed as far as they go, the two types differ only where one has `fizzbuzz` (expected) and the other has `fizz` (found)
+  as printed, the two types differ only where one has `number 1 ∷ number 2 ∷ fizz ∷ number 4 ∷ buzz ∷ fizz ∷ number 7 ∷ number 8 ∷ fizz ∷ buzz ∷ number 11 ∷ fizz ∷ number 13 ∷ number 14 ∷ fizzbuzz ∷ []`
+  (expected), right after `fizzbuzz_upto 15 ≡`, and the other has `fizzbuzz_upto 15` (found)
+  expected type `fizzbuzz_upto 15 ≡ number 1 ∷ number 2 ∷ fizz ∷ number 4 ∷ buzz ∷ fizz ∷ number 7 ∷ number 8 ∷ fizz ∷ buzz ∷ number 11 ∷ fizz ∷ number 13 ∷ number 14 ∷ fizzbuzz ∷ []`
+  but this has type `fizzbuzz_upto 15 ≡ fizzbuzz_upto 15`
+src/Run.antt: 1 declaration(s) admitted, 1 rejected, 0 with holes
+antt-project.json: library `proven`: 5 module(s) (2 with errors), 13 declaration(s) admitted, 4 not, with 36 module(s) of its dependencies (36 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 31 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 5 module(s), 2 with errors, 13 declaration(s) admitted, 4 not, in 0.36 s

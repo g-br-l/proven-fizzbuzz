@@ -1,0 +1,10 @@
+-- FizzBuzz with no modulo, checked against the definition for every n.
+--
+--   Spec      the definition, written with `%`
+--   FizzBuzz  the implementation: two rolling counters, no `%`, `/` or `*`
+--   Proof     the theorem that the two agree, for every limit
+--   Run       the first 100 values, computed
+pub mod Spec
+pub mod FizzBuzz
+pub mod Proof
+pub mod Run

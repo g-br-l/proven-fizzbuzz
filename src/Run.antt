@@ -1,0 +1,13 @@
+-- Running it: `antt nf src/Run.antt first_100` prints FizzBuzz for 1 to 100.
+from std.List use List, [], ◌∷◌
+from std.Path use refl, ◌≡◌
+from proven.Spec use FB, buzz, fizz, fizzbuzz, number
+from proven.FizzBuzz use fizzbuzz_upto, go, next3, next5, say
+
+pub first_100 : List FB
+first_100 = fizzbuzz_upto 100
+
+-- A sanity check by plain computation, apart from the proof.
+first_15 : fizzbuzz_upto 15 ≡ [ number 1, number 2, fizz, number 4, buzz, fizz, number 7, number 8, fizz, buzz, number 11, fizz, number 13, number 14, fizzbuzz ]
+unfolding fizzbuzz_upto go say next3 next5
+first_15 = refl

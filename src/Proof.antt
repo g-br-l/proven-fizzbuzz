@@ -1,0 +1,47 @@
+-- The proof that the implementation says what the specification says, for every limit.
+from Prim.Native.Nat use suc, zero, ℕ, ◌%◌
+from native.Bool use eqb
+from std.Bool use Bool, cond, false, true, ◌&&◌
+from std.List use map
+from std.Path use refl, ◌≡◌
+from proven.Spec use FB, buzz, divisible, fizz, fizzbuzz, fizzbuzz_spec, number, numbers
+from proven.FizzBuzz use fizzbuzz_upto, go, next3, next5, say
+
+-- One step of the counter for 3 keeps it equal to n mod 3.
+next3-mod : (n : ℕ) → next3 (n % 3) ≡ suc n % 3
+unfolding next3
+next3-mod n = grind
+
+-- One step of the counter for 5 keeps it equal to n mod 5.
+next5-mod : (n : ℕ) → next5 (n % 5) ≡ suc n % 5
+unfolding next5
+next5-mod n = grind
+
+-- The two ways of nesting the tests agree, whatever the tests say.
+branches : (a b : Bool) (x : FB)
+    → cond a (cond b fizzbuzz fizz) (cond b buzz x) ≡ cond (a && b) fizzbuzz (cond a fizz (cond b buzz x))
+branches true true x = refl
+branches true false x = refl
+branches false true x = refl
+branches false false x = refl
+
+-- With the counters at n mod 3 and n mod 5, `say` says what the specification says.
+say-spec : (n : ℕ) → say n (n % 3) (n % 5) ≡ fizzbuzz_spec n
+unfolding say fizzbuzz_spec divisible
+say-spec n = branches (eqb (n % 3) 0) (eqb (n % 5) 0) (number n)
+
+-- The loop invariant: while c3 is n mod 3 and c5 is n mod 5,
+-- the loop says what the specification says for n, n + 1, …, n + steps - 1.
+go-correct : (steps n c3 c5 : ℕ) → c3 ≡ n % 3 → c5 ≡ n % 5 → go steps n c3 c5 ≡ map fizzbuzz_spec (numbers n steps)
+unfolding go numbers
+go-correct zero n c3 c5 h3 h5 = refl
+go-correct (suc steps) n c3 c5 h3 h5 =
+    let head : say n c3 c5 ≡ fizzbuzz_spec n = rw (h3, h5) (say-spec n) in
+    let rest : go steps (suc n) (next3 c3) (next5 c5) ≡ map fizzbuzz_spec (numbers (suc n) steps) =
+        go-correct steps (suc n) (next3 c3) (next5 c5) (rw h3 (next3-mod n)) (rw h5 (next5-mod n)) in
+    rw (head, rest) refl
+
+-- The theorem: for every limit, the implementation's list is the specification at 1, 2, …, limit.
+pub fizzbuzz-correct : (limit : ℕ) → fizzbuzz_upto limit ≡ map fizzbuzz_spec (numbers 1 limit)
+unfolding fizzbuzz_upto
+fizzbuzz-correct limit = go-correct limit 1 1 1 refl refl

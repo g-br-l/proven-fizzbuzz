@@ -1,0 +1,31 @@
+-- The implementation. It never divides: no `%`, `/` or `*` in this file (verify.sh checks).
+-- Two counters roll over at 3 and at 5, and only they decide what to say.
+from Prim.Native.Nat use suc, zero, ℕ
+from native.Bool use eqb
+from std.Bool use cond
+from std.List use List, [], ◌∷◌
+from proven.Spec use FB, buzz, fizz, fizzbuzz, number
+
+-- The counter for 3 goes 0, 1, 2, 0, 1, 2, …
+unfoldable pub next3 : ℕ → ℕ
+next3 c = cond (eqb c 2) 0 (suc c)
+
+-- The counter for 5 goes 0, 1, 2, 3, 4, 0, …
+unfoldable pub next5 : ℕ → ℕ
+next5 c = cond (eqb c 4) 0 (suc c)
+
+-- What to say for n, decided by the counters alone.
+unfoldable pub say : ℕ → ℕ → ℕ → FB
+say n c3 c5 =
+    cond (eqb c3 0)
+        (cond (eqb c5 0) fizzbuzz fizz)
+        (cond (eqb c5 0) buzz (number n))
+
+-- The loop: say `steps` more numbers, starting at n, with the counters at c3 and c5.
+unfoldable pub go : ℕ → ℕ → ℕ → ℕ → List FB
+go zero n c3 c5 = []
+go (suc steps) n c3 c5 = say n c3 c5 ∷ go steps (suc n) (next3 c3) (next5 c5)
+
+-- FizzBuzz for 1, 2, …, limit. Both counters start at 1, since 1 is one past a multiple of 3 and of 5.
+unfoldable pub fizzbuzz_upto : ℕ → List FB
+fizzbuzz_upto limit = go limit 1 1 1

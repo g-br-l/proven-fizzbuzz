@@ -1,0 +1,29 @@
+-- The specification: FizzBuzz as it is usually defined.
+from Prim.Native.Nat use suc, zero, ℕ, ◌%◌
+from native.Bool use eqb
+from std.Bool use Bool, cond, ◌&&◌
+from std.List use List, [], ◌∷◌
+
+-- What FizzBuzz says for one number.
+pub data FB : Type 0 where
+  fizz : FB
+  buzz : FB
+  fizzbuzz : FB
+  number : ℕ → FB
+
+-- "n is a multiple of k"
+unfoldable pub divisible : ℕ → ℕ → Bool
+divisible n k = eqb (n % k) 0
+
+-- Multiples of both 3 and 5 say FizzBuzz, of 3 Fizz, of 5 Buzz; the rest say the number.
+unfoldable pub fizzbuzz_spec : ℕ → FB
+fizzbuzz_spec n =
+    cond (divisible n 3 && divisible n 5) fizzbuzz
+        (cond (divisible n 3) fizz
+            (cond (divisible n 5) buzz
+                (number n)))
+
+-- The list start, start + 1, …, start + count - 1.
+unfoldable pub numbers : ℕ → ℕ → List ℕ
+numbers start zero = []
+numbers start (suc count) = start ∷ numbers (suc start) count
