@@ -1,0 +1,2 @@
+# Rattle's own options, as tests/outside in Rattle's repository takes them.
+try-import %workspace%/vendor/rattle/rattle/user.bazelrc

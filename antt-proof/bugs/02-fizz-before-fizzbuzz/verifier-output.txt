@@ -21,4 +21,4 @@ src/Run.antt:13:12: TypeMismatch: in `first_15`: computed as far as they go, the
   but this has type `fizzbuzz_upto 15 ≡ fizzbuzz_upto 15`
 src/Run.antt: 1 declaration(s) admitted, 1 rejected, 0 with holes
 antt-project.json: library `proven`: 5 module(s) (2 with errors), 13 declaration(s) admitted, 4 not, with 36 module(s) of its dependencies (36 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 31 kernel item(s) of this library or of what it reaches
-antt-project.json: 1 library checked together: 5 module(s), 2 with errors, 13 declaration(s) admitted, 4 not, in 0.36 s
+antt-project.json: 1 library checked together: 5 module(s), 2 with errors, 13 declaration(s) admitted, 4 not, in 0.35 s

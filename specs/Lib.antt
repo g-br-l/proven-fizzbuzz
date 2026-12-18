@@ -1,0 +1,29 @@
+-- What FizzBuzz says, by the textbook definition. The contracts in src/main.rt use these names.
+from Prim.Native.Nat use suc, zero
+from Rattle.fizzbuzz.types use Buzz, Fizz, FizzBuzz, Number, Say
+from RattleGenerated.Prelude use Bool, List, [], cond, eqb, ℕ, ◌%◌, ◌&&◌, ◌++◌, ◌<◌, ◌∷◌, ◌≡◌
+
+-- "n is a multiple of k"
+abbrev pub divisible : ℕ → ℕ → Bool
+divisible n k = eqb (n % k) 0
+
+-- Multiples of both 3 and 5 say FizzBuzz, of 3 Fizz, of 5 Buzz; the rest say the number.
+abbrev pub answer : ℕ → Say
+answer n =
+    cond (divisible n 3 && divisible n 5) FizzBuzz
+        (cond (divisible n 3) Fizz
+            (cond (divisible n 5) Buzz
+                (Number n)))
+
+-- The answers for 1, 2, …, k, in order.
+abbrev pub answers : ℕ → List Say
+answers zero = []
+answers (suc k) = answers k ++ [ answer (suc k) ]
+
+-- The counters are n mod 3 and n mod 5.
+abbrev pub InStep : ℕ → ℕ → ℕ → Type 0
+InStep n three five = (three ≡ n % 3) × (five ≡ n % 5)
+
+-- The loop counts to limit + 1, which has to fit in a u64.
+abbrev pub Fits : ℕ → Type 0
+Fits limit = limit < 18446744073709551615

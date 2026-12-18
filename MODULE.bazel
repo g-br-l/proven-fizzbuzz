@@ -1,0 +1,7 @@
+"""FizzBuzz in Rattle. Clone Rattle into vendor/rattle first (see the README)."""
+
+bazel_dep(name = "rattle")
+local_path_override(
+    module_name = "rattle",
+    path = "vendor/rattle/rattle",
+)

@@ -1,0 +1,57 @@
+//! FizzBuzz with no `%`, `/` or `*`. Its contract says it gives what the definition gives, for every limit.
+
+#![targets("x86_64-linux")]
+
+/// What FizzBuzz says for one number.
+#[derive(Clone, Copy, Drop)]
+enum Say {
+    Fizz,
+    Buzz,
+    FizzBuzz,
+    Number(u64),
+}
+
+/// What to say for `n`, decided by the two counters alone.
+#[total]
+fn say(n: u64, three: u64, five: u64) -> Say
+    requires { specs.InStep n three five }
+    ensures { result ≡ specs.answer n }
+{
+    if three == 0 {
+        if five == 0 { Say::FizzBuzz } else { Say::Fizz }
+    } else {
+        if five == 0 { Say::Buzz } else { Say::Number(n) }
+    }
+}
+
+/// FizzBuzz for 1, 2, …, `limit`. One counter rolls over at 3, the other at 5.
+#[total]
+fn fizzbuzz_upto(limit: u64) -> Vec<Say>
+    requires { specs.Fits limit }
+    ensures { result ≡ specs.answers limit }
+{
+    let mut said = Vec::new();
+    let mut n: u64 = 1;
+    let mut three: u64 = 1;
+    let mut five: u64 = 1;
+    while n <= limit {
+        said.push(say(n, three, five));
+        three = if three == 2 { 0 } else { three + 1 };
+        five = if five == 4 { 0 } else { five + 1 };
+        n += 1;
+    }
+    said
+}
+
+#[unconfined]
+fn main() {
+    let all = fizzbuzz_upto(100);
+    for &said in &all {
+        match said {
+            Say::Fizz => println!("Fizz"),
+            Say::Buzz => println!("Buzz"),
+            Say::FizzBuzz => println!("FizzBuzz"),
+            Say::Number(n) => println!("{n}"),
+        }
+    }
+}

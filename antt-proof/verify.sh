@@ -5,13 +5,14 @@
 #   ./verify.sh bugs     check each buggy copy in bugs/ and show that it is refused
 #
 # Needs: git, rustup (https://rustup.rs) and a C compiler. The first run clones the
-# Rattle repository (about 1 GB) into vendor/ and builds AnTT (about 15 minutes).
+# Rattle repository (about 1 GB) into ../vendor/ and builds AnTT (about 15 minutes).
 set -uo pipefail
 cd "$(dirname "$0")"
 
 RATTLE_REPO=https://github.com/anthropics/rattle.git
 RATTLE_COMMIT=3237c1496bb7566637d2bacf51c67d8c984d4e56   # the commit this was checked with
-ANTT_DIR=vendor/rattle/antt
+VENDOR=../vendor
+ANTT_DIR=$VENDOR/rattle/antt
 ANTT=${ANTT:-$ANTT_DIR/target/release/antt}
 
 if [ -t 1 ]; then say() { printf '\n\033[1m== %s\033[0m\n' "$*"; }; else say() { printf '\n== %s\n' "$*"; }; fi
@@ -19,8 +20,9 @@ if [ -t 1 ]; then say() { printf '\n\033[1m== %s\033[0m\n' "$*"; }; else say() {
 # ---- get AnTT
 if [ ! -d "$ANTT_DIR" ]; then
     say "Cloning Rattle at $RATTLE_COMMIT"
-    git clone --filter=blob:none --no-checkout "$RATTLE_REPO" vendor/rattle || exit 1
-    git -C vendor/rattle checkout -q "$RATTLE_COMMIT" || exit 1
+    mkdir -p "$VENDOR"
+    git clone --filter=blob:none --no-checkout "$RATTLE_REPO" "$VENDOR/rattle" || exit 1
+    git -C "$VENDOR/rattle" checkout -q "$RATTLE_COMMIT" || exit 1
 fi
 if [ ! -x "$ANTT" ]; then
     say "Building AnTT (about 15 minutes)"
@@ -46,11 +48,12 @@ if [ "${1:-}" = bugs ]; then
         bug=${bug%/}
         say "$bug: $(grep -o 'BUG: .*' "$bug/FizzBuzz.antt")"
         work=$(mktemp -d)
-        cp -R antt-project.json src "$work/"
-        mkdir "$work/vendor" && ln -s "$PWD/vendor/rattle" "$work/vendor/rattle"
-        cp "$bug/FizzBuzz.antt" "$work/src/FizzBuzz.antt"
+        mkdir "$work/proof"
+        cp -R antt-project.json src "$work/proof/"
+        ln -s "$(cd "$VENDOR" && pwd)" "$work/vendor"
+        cp "$bug/FizzBuzz.antt" "$work/proof/src/FizzBuzz.antt"
         echo "\$ antt check --no-cache src    # the proof and the theorem are unchanged; only FizzBuzz.antt is"
-        (cd "$work" && fresh_check src) 2>&1 | tee "$bug/verifier-output.txt"
+        (cd "$work/proof" && fresh_check src) 2>&1 | tee "$bug/verifier-output.txt"
         status=${PIPESTATUS[0]}
         rm -rf "$work"
         if [ "$status" -eq 0 ]; then

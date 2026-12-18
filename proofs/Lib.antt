@@ -1,0 +1,28 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+from Prim.Native.Nat use suc, zero
+from Rattle.core.specs.Lemmas.Auto use auto
+from Rattle.fizzbuzz.specs use answer, answers
+from RattleGenerated.Prelude use List, [], ℕ, ◌%◌, ◌+◌, ◌++◌, ◌-◌, ◌∷◌, ◌≡◌, ◌≢◌, ◌≤◌
+
+-- One more turn of the loop: the answers up to n are those up to n - 1, then n's.
+pub answers-step : (n : ℕ) → 1 ≤ n → answers n ≡ answers (n - 1) ++ [ answer n ]
+answers-step zero h = absurd omega
+answers-step (suc k) h = let back : suc k - 1 ≡ k = omega in rw back refl
+
+-- The counter for 3 rolls over in step with n.
+pub three-wraps : (n : ℕ) → n % 3 ≡ 2 → (n + 1) % 3 ≡ 0
+three-wraps n h = omega
+
+pub three-counts : (n : ℕ) → n % 3 ≢ 2 → (n + 1) % 3 ≡ n % 3 + 1
+three-counts n h = omega
+
+-- The counter for 5 rolls over in step with n.
+pub five-wraps : (n : ℕ) → n % 5 ≡ 4 → (n + 1) % 5 ≡ 0
+five-wraps n h = omega
+
+pub five-counts : (n : ℕ) → n % 5 ≢ 4 → (n + 1) % 5 ≡ n % 5 + 1
+five-counts n h = omega
+
+pub ruleset default_tactic = (auto, answers-step, three-wraps, three-counts, five-wraps, five-counts)

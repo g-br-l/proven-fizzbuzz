@@ -1,0 +1,17 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.fizzbuzz.crate.given use fizzbuzz_upto-given
+from Rattle.fizzbuzz.specs use InStep, answers
+from RattleGenerated.Prelude use ℕ, ◌+◌, ◌-◌, ◌≡◌, ◌≤◌
+
+-- The loop invariant: it has said 1, …, n - 1, and the counters are n mod 3 and n mod 5.
+-- The measure counts the numbers that are left, so the loop ends.
+abbrev pub fizzbuzz_upto {𝓁} : fizzbuzz_upto-given {𝓁, _}
+fizzbuzz_upto = record {
+  loop-n = λ now.
+      (1 ≤ now.n) × (now.n ≤ now.limit + 1)
+      × InStep now.n now.three now.five
+      × (now.said ≡ answers (now.n - 1));
+  loop-n-measure = λ now. now.limit + 1 - now.n;
+}
