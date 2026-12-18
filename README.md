@@ -50,6 +50,7 @@ For every `limit`, the implementation's list equals the specification applied to
 - **No escape hatches:** no axioms, no holes, no postulates. The project file allows none, and `antt report` lists `"assumed": []`.
 - **No division:** `verify.sh` checks that the code in `src/FizzBuzz.antt` (comments aside) contains no `%`, `/` or `*`.
 - **Checked from scratch:** `verify.sh` runs `antt check --no-cache`, which re-elaborates and re-checks everything, standard library included, with nothing taken from a cache.
+- **Rechecked by a second kernel:** `recheck-on-linux.sh` runs `antt-core`, which rechecks the finished proof terms with AnTT's main kernel and with its "proved" kernel. That second kernel was itself verified, and it runs on Linux only. Both pass and report `axioms: none` ([outputs/linux-proved-kernel-recheck.txt](outputs/linux-proved-kernel-recheck.txt)). AnTT calls this "a second check, though not an independent one".
 
 ## What is not proven, and what the result rests on
 
@@ -81,6 +82,7 @@ You need git, [rustup](https://rustup.rs) and a C compiler. Tested on macOS (App
 ```sh
 ./verify.sh        # build AnTT, check the proof, print the theorem, compute FizzBuzz to 100
 ./verify.sh bugs   # check each buggy copy and show that it is refused
+./recheck-on-linux.sh   # optional, needs Docker: recheck with AnTT's proved kernel
 ```
 
 The first run clones Rattle at the pinned commit into `vendor/` (about 1 GB) and builds AnTT (about 8–15 minutes). After that a check takes under a second. [outputs/verify-output.txt](outputs/verify-output.txt) has the output of a passing run.
@@ -97,3 +99,5 @@ The first run clones Rattle at the pinned commit into `vendor/` (about 1 GB) and
 | `src/Run.antt` | FizzBuzz to 100, and a 15-value check by plain computation |
 | `bugs/` | four buggy implementations and what the checker said about each |
 | `verify.sh` | build, check and run |
+| `recheck-on-linux.sh` | the second check with the proved kernel, in a Linux container |
+| `outputs/` | the output of a passing run, and of the Linux recheck |
